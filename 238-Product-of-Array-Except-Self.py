@@ -4,19 +4,21 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
-        prefix=1
         n=len(nums)
+        prefix_arr=[1]*n
         ans=[1]*n
-        for i in range(n):
-           ans[i]=prefix
-           prefix*=nums[i]
-        suffix=1
+        #building from left to right prefix
+        for i in range(1,len(nums)):
+            prefix_arr[i]=nums[i-1]*prefix_arr[i-1]
+        right=1
+        #building right to left 
         for i in range(n-1,-1,-1):
-            ans[i]*=suffix
-            suffix*=nums[i]
+            ans[i]=prefix_arr[i]*right
+            right*=nums[i]
         return ans
 
-            
 
-            
+                
+
+
         
