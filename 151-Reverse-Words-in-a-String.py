@@ -4,8 +4,12 @@ class Solution(object):
         :type s: str
         :rtype: str
         """
-        words=s.split()
-        words.reverse()
-        return " ".join(words)
-        
+        s=s.strip()
+        s=s.split()
+        s_rev=""
+        for i in range(len(s)-1,-1,-1):
+            s_rev=s_rev+s[i]+" "
+        return s_rev.strip()
+
+
         
